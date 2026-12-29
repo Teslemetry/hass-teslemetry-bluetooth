@@ -1,3 +1,7 @@
+# Home Assistant installs integrations under this list, but its package does not
+# declare it, so without it the newest habluetooth is installed and the test
+# plugin's patches fail. Keep its tag at the homeassistant version the plugin pins.
+-c https://raw.githubusercontent.com/home-assistant/core/2026.10.0/homeassistant/package_constraints.txt
 pytest-homeassistant-custom-component==0.13.371
 tesla-fleet-api==1.17.3
 mypy
