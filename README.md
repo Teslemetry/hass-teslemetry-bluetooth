@@ -119,7 +119,9 @@ The entities are added to each Bluetooth-paired vehicle's existing Teslemetry de
 
 ## Compatibility
 
-This integration reads Teslemetry's runtime objects. If the installed Teslemetry does not provide them, it creates a repair issue that names the Teslemetry version it needs, and it adds no entities.
+This integration works with the Teslemetry integration built into Home Assistant and with the releases of the [Teslemetry custom integration](https://github.com/Teslemetry/hass-teslemetry).
+
+It reads Teslemetry's runtime objects. If the installed Teslemetry does not provide them, it creates a repair issue that names the Teslemetry version it needs, and it adds no entities.
 
 ## License
 

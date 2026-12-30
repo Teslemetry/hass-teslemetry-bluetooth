@@ -3,8 +3,6 @@
 from datetime import datetime
 from typing import Any, Final
 
-from tesla_fleet_api.router import VehicleRouter
-
 from homeassistant.config_entries import (
     SIGNAL_CONFIG_ENTRY_CHANGED,
     ConfigEntry,
@@ -33,6 +31,7 @@ from .const import (
     TESLEMETRY_DOMAIN,
     TESLEMETRY_SUBENTRY_TYPE_VEHICLE,
 )
+from .library import VehicleRouter
 from .vehicle import TeslemetryBluetoothVehicle
 
 PLATFORMS: Final = [

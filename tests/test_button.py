@@ -5,9 +5,6 @@ from typing import Any
 
 from bleak.exc import BleakError
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from tesla_fleet_api.const import AutoSeat
-from tesla_fleet_api.tesla.vehicle.bluetooth import VehicleBluetooth
 
 from homeassistant.components.button import DOMAIN as BUTTON_DOMAIN, SERVICE_PRESS
 from homeassistant.const import ATTR_ENTITY_ID, STATE_UNAVAILABLE
@@ -15,6 +12,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
 
+from .common import MockConfigEntry, VehicleBluetooth, const
 from .conftest import (
     CLOSE_SUNROOF,
     CLOSE_TONNEAU,
@@ -42,22 +40,22 @@ SWITCH_BUTTONS = [
     (
         "auto_seat_climate_left_on",
         "remote_auto_seat_climate_request",
-        {"auto_seat_position": AutoSeat.FRONT_LEFT, "auto_climate_on": True},
+        {"auto_seat_position": const.AutoSeat.FRONT_LEFT, "auto_climate_on": True},
     ),
     (
         "auto_seat_climate_left_off",
         "remote_auto_seat_climate_request",
-        {"auto_seat_position": AutoSeat.FRONT_LEFT, "auto_climate_on": False},
+        {"auto_seat_position": const.AutoSeat.FRONT_LEFT, "auto_climate_on": False},
     ),
     (
         "auto_seat_climate_right_on",
         "remote_auto_seat_climate_request",
-        {"auto_seat_position": AutoSeat.FRONT_RIGHT, "auto_climate_on": True},
+        {"auto_seat_position": const.AutoSeat.FRONT_RIGHT, "auto_climate_on": True},
     ),
     (
         "auto_seat_climate_right_off",
         "remote_auto_seat_climate_request",
-        {"auto_seat_position": AutoSeat.FRONT_RIGHT, "auto_climate_on": False},
+        {"auto_seat_position": const.AutoSeat.FRONT_RIGHT, "auto_climate_on": False},
     ),
     (
         "auto_steering_wheel_heater_on",

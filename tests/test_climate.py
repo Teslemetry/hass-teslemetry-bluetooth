@@ -1,8 +1,6 @@
 """Tests for the Teslemetry Bluetooth Commands climate entities."""
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from tesla_fleet_api.exceptions import BluetoothTimeout
 
 from homeassistant.components.button import DOMAIN as BUTTON_DOMAIN, SERVICE_PRESS
 from homeassistant.components.number import (
@@ -24,6 +22,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 
+from .common import MockConfigEntry, exceptions
 from .conftest import FakeTeslemetry, setup_integration
 
 BIOWEAPON_ON = "button.test_car_bioweapon_defense_on_bluetooth"
@@ -245,7 +244,7 @@ async def test_select_errors(hass: HomeAssistant, teslemetry: FakeTeslemetry) ->
         )
 
     command = teslemetry.bluetooth.set_climate_keeper_mode
-    command.side_effect = BluetoothTimeout()
+    command.side_effect = exceptions.BluetoothTimeout()
     with pytest.raises(HomeAssistantError) as exc:
         await select()
     assert exc.value.translation_key == "bluetooth_failed"

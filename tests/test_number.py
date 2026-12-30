@@ -1,10 +1,6 @@
 """Tests for the Teslemetry Bluetooth Commands numbers."""
 
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    mock_restore_cache_with_extra_data,
-)
 
 from custom_components.teslemetry_bluetooth.const import DOMAIN
 from homeassistant.components.number import (
@@ -19,6 +15,10 @@ from homeassistant.core import HomeAssistant, State
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 
+from .common import (
+    MockConfigEntry,
+    mock_restore_cache_with_extra_data,
+)
 from .conftest import VIN, FakeTeslemetry, setup_integration
 
 CHARGE_LIMIT = "number.test_car_charge_limit_bluetooth"

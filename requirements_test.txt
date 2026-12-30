@@ -4,5 +4,12 @@
 -c https://raw.githubusercontent.com/home-assistant/core/2026.10.0/homeassistant/package_constraints.txt
 pytest-homeassistant-custom-component==0.13.371
 tesla-fleet-api==1.17.3
+# The other requirements of the built-in Teslemetry at that Home Assistant version,
+# and of the Bluetooth integration it loads.
+aiopowerwall==0.4.1
+teslemetry-stream==1.2.0
+aiousbwatcher
+bluetooth-data-tools
+serialx
 mypy
 ruff

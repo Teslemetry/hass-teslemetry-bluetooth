@@ -4,9 +4,6 @@ from typing import Any
 from unittest.mock import call
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from tesla_fleet_api.const import Seat
-from tesla_fleet_api.exceptions import BluetoothTimeout
 
 from homeassistant.components.select import ATTR_OPTIONS, DOMAIN as SELECT_DOMAIN
 from homeassistant.const import (
@@ -20,6 +17,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
 
+from .common import MockConfigEntry, const, exceptions
 from .conftest import VIN, FakeTeslemetry, setup_integration
 
 HEATER_LEFT = "select.test_car_seat_heater_front_left_bluetooth"
@@ -36,49 +34,49 @@ SELECTS: list[tuple[str, list[str], str, str, dict[str, Any]]] = [
         LEVELS,
         "high",
         "remote_seat_heater_request",
-        {"seat_position": Seat.FRONT_LEFT, "seat_heater_level": 3},
+        {"seat_position": const.Seat.FRONT_LEFT, "seat_heater_level": 3},
     ),
     (
         HEATER_RIGHT,
         LEVELS,
         "low",
         "remote_seat_heater_request",
-        {"seat_position": Seat.FRONT_RIGHT, "seat_heater_level": 1},
+        {"seat_position": const.Seat.FRONT_RIGHT, "seat_heater_level": 1},
     ),
     (
         "select.test_car_seat_heater_rear_left_bluetooth",
         LEVELS,
         "medium",
         "remote_seat_heater_request",
-        {"seat_position": Seat.REAR_LEFT, "seat_heater_level": 2},
+        {"seat_position": const.Seat.REAR_LEFT, "seat_heater_level": 2},
     ),
     (
         "select.test_car_seat_heater_rear_center_bluetooth",
         LEVELS,
         "high",
         "remote_seat_heater_request",
-        {"seat_position": Seat.REAR_CENTER, "seat_heater_level": 3},
+        {"seat_position": const.Seat.REAR_CENTER, "seat_heater_level": 3},
     ),
     (
         "select.test_car_seat_heater_rear_right_bluetooth",
         LEVELS,
         "low",
         "remote_seat_heater_request",
-        {"seat_position": Seat.REAR_RIGHT, "seat_heater_level": 1},
+        {"seat_position": const.Seat.REAR_RIGHT, "seat_heater_level": 1},
     ),
     (
         "select.test_car_seat_heater_third_row_left_bluetooth",
         LEVELS,
         "high",
         "remote_seat_heater_request",
-        {"seat_position": Seat.THIRD_LEFT, "seat_heater_level": 3},
+        {"seat_position": const.Seat.THIRD_LEFT, "seat_heater_level": 3},
     ),
     (
         "select.test_car_seat_heater_third_row_right_bluetooth",
         LEVELS,
         "medium",
         "remote_seat_heater_request",
-        {"seat_position": Seat.THIRD_RIGHT, "seat_heater_level": 2},
+        {"seat_position": const.Seat.THIRD_RIGHT, "seat_heater_level": 2},
     ),
     (
         STEERING_WHEEL,
@@ -237,7 +235,7 @@ async def test_climate_first_polling(
 
     await _select(hass, HEATER_LEFT, option)
     seat_call = call.remote_seat_heater_request(
-        seat_position=Seat.FRONT_LEFT, seat_heater_level=LEVELS.index(option)
+        seat_position=const.Seat.FRONT_LEFT, seat_heater_level=LEVELS.index(option)
     )
     assert teslemetry.bluetooth.mock_calls == [*expected, seat_call]
     teslemetry.assert_cloud_unused()
@@ -289,7 +287,7 @@ async def test_select_errors(hass: HomeAssistant, teslemetry: FakeTeslemetry) ->
     start = teslemetry.bluetooth.auto_conditioning_start
 
     # Climate does not turn on: the level is not sent.
-    start.side_effect = BluetoothTimeout()
+    start.side_effect = exceptions.BluetoothTimeout()
     with pytest.raises(HomeAssistantError) as exc:
         await _select(hass, HEATER_LEFT, "high")
     assert exc.value.translation_key == "bluetooth_failed"

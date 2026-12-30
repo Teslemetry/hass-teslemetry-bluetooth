@@ -7,3 +7,5 @@ __pycache__/
 .coverage
 htmlcov/
 coverage.xml
+# A Teslemetry release zip unpacked for its tests
+/custom_components/teslemetry/

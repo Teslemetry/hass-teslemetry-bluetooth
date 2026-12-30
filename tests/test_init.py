@@ -6,17 +6,6 @@ from unittest.mock import MagicMock
 from bleak.exc import BleakError
 from freezegun.api import FrozenDateTimeFactory
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-)
-from tesla_fleet_api.exceptions import (
-    BluetoothCommandFailed,
-    BluetoothTimeout,
-    BluetoothTransportError,
-    BluetoothUnconfirmedCommand,
-)
-from tesla_fleet_api.router import VehicleRouter
 
 from custom_components.teslemetry_bluetooth.const import (
     DOMAIN,
@@ -45,6 +34,12 @@ from homeassistant.helpers import (
     issue_registry as ir,
 )
 
+from .common import (
+    MockConfigEntry,
+    VehicleRouter,
+    async_fire_time_changed,
+    exceptions,
+)
 from .conftest import (
     ADDRESS,
     CLOSE_CHARGE_PORT,
@@ -195,10 +190,10 @@ ENTITY_COMMANDS = [
 ]
 
 FAILURES = [
-    pytest.param(BluetoothTransportError(), id="busy_or_no_slot"),
-    pytest.param(BluetoothTimeout(), id="timeout"),
-    pytest.param(BluetoothUnconfirmedCommand(), id="unconfirmed"),
-    pytest.param(BluetoothCommandFailed(), id="failed"),
+    pytest.param(exceptions.BluetoothTransportError(), id="busy_or_no_slot"),
+    pytest.param(exceptions.BluetoothTimeout(), id="timeout"),
+    pytest.param(exceptions.BluetoothUnconfirmedCommand(), id="unconfirmed"),
+    pytest.param(exceptions.BluetoothCommandFailed(), id="failed"),
     pytest.param(TimeoutError(), id="asyncio_timeout"),
     pytest.param(BleakError("disconnected"), id="bleak_error"),
     pytest.param(ValueError("Session shared key is missing"), id="no_session"),
@@ -460,7 +455,10 @@ async def test_command_refused(
     ("mock_attr", "value", "translation_key"),
     [
         pytest.param(
-            "side_effect", BluetoothTimeout(), "bluetooth_failed", id="failure"
+            "side_effect",
+            exceptions.BluetoothTimeout(),
+            "bluetooth_failed",
+            id="failure",
         ),
         pytest.param(
             "return_value",
@@ -908,7 +906,7 @@ async def test_teslemetry_not_loaded_keeps_entities(
 async def test_wake_failure(hass: HomeAssistant, teslemetry: FakeTeslemetry) -> None:
     """A failed Bluetooth wake raises an error and never reaches the cloud."""
     await setup_integration(hass)
-    teslemetry.bluetooth.wake_up.side_effect = BluetoothTimeout()
+    teslemetry.bluetooth.wake_up.side_effect = exceptions.BluetoothTimeout()
 
     with pytest.raises(HomeAssistantError) as exc:
         await hass.services.async_call(

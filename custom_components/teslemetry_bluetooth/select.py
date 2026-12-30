@@ -4,8 +4,6 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, override
 
-from tesla_fleet_api.const import CabinOverheatProtectionTemp, ClimateKeeperMode, Seat
-
 from homeassistant.components.select import SelectEntity, SelectEntityDescription
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, callback
@@ -14,6 +12,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .const import DOMAIN, TESLEMETRY_DOMAIN
 from .entity import TeslemetryBluetoothEntity
+from .library import CabinOverheatProtectionTemp, ClimateKeeperMode, Seat
 from .vehicle import TeslemetryBluetoothVehicle
 
 if TYPE_CHECKING:

@@ -1,13 +1,13 @@
 """Tests for the Teslemetry Bluetooth Commands config flow."""
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.teslemetry_bluetooth.const import DOMAIN
 from homeassistant.config_entries import SOURCE_USER, ConfigSubentryData
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 
+from .common import MockConfigEntry
 from .conftest import ADDRESS, VIN
 
 pytestmark = pytest.mark.usefixtures("teslemetry")
