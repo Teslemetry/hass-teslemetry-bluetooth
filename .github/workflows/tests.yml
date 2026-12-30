@@ -22,3 +22,24 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run mypy custom_components
       - run: uv run pytest
+
+  release-zip:
+    name: Test with a Teslemetry release
+    runs-on: ubuntu-latest
+    env:
+      TESLEMETRY_RELEASE: v2026.12.29
+      TESLEMETRY_SHA256: 31058ca95dbce4b12816b35265319af126d7c32164ce1a25f03d5d131d56da95
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - name: Install the Teslemetry release zip
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/teslemetry.zip" \
+            "https://github.com/Teslemetry/hass-teslemetry/releases/download/$TESLEMETRY_RELEASE/teslemetry.zip"
+          echo "$TESLEMETRY_SHA256  $RUNNER_TEMP/teslemetry.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/teslemetry.zip" -d custom_components/teslemetry
+      - run: uv venv --python 3.14
+      - run: uv pip install -r requirements_test_zip.txt
+      - run: uv run pytest

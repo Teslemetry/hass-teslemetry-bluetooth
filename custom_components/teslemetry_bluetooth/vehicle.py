@@ -4,9 +4,6 @@ from collections.abc import Callable
 from typing import Any
 
 from bleak.exc import BleakError
-from tesla_fleet_api import firmware_at_least
-from tesla_fleet_api.exceptions import TeslaFleetError
-from tesla_fleet_api.router import VehicleRouter
 from tesla_protocol.command.vcsec_pb2 import VehicleSleepStatus_E, VehicleStatus
 
 from homeassistant.core import CALLBACK_TYPE, callback
@@ -14,6 +11,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.device_registry import DeviceEntry
 
 from .const import ACCEPTED_REASONS, CLIMATE_STREAMING_FIRMWARE, DOMAIN, LOGGER
+from .library import TeslaFleetError, VehicleRouter, firmware_at_least
 
 # Failures a Bluetooth command can raise. TeslaFleetError is a BaseException,
 # and the library raises ValueError when the session key is missing.

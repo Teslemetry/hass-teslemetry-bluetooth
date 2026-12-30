@@ -4,8 +4,6 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, override
 
-from tesla_fleet_api.const import AutoSeat, SunRoofCommand, Trunk, WindowCommand
-
 from homeassistant.components.button import ButtonEntity, ButtonEntityDescription
 from homeassistant.components.button.const import ButtonDeviceClass
 from homeassistant.const import Platform
@@ -15,6 +13,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .const import DOMAIN, TESLEMETRY_DOMAIN
 from .entity import TeslemetryBluetoothEntity
+from .library import AutoSeat, SunRoofCommand, Trunk, WindowCommand
 from .vehicle import TeslemetryBluetoothVehicle
 
 if TYPE_CHECKING:

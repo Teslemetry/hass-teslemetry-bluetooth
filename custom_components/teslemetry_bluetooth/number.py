@@ -4,8 +4,6 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, override
 
-from tesla_fleet_api import firmware_at_least
-
 from homeassistant.components.number import (
     NumberDeviceClass,
     NumberEntity,
@@ -35,6 +33,7 @@ from .const import (
     VOLUME_STEP,
 )
 from .entity import TeslemetryBluetoothEntity
+from .library import firmware_at_least
 from .vehicle import TeslemetryBluetoothVehicle
 
 if TYPE_CHECKING:

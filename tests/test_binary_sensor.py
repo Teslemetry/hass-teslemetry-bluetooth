@@ -3,7 +3,6 @@
 from bleak.exc import BleakError
 from freezegun.api import FrozenDateTimeFactory
 import pytest
-from pytest_homeassistant_custom_component.common import async_fire_time_changed
 
 from custom_components.teslemetry_bluetooth.const import (
     CHARGE_ON_SOLAR_INTERVAL,
@@ -13,6 +12,7 @@ from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE, STATE_UN
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
+from .common import async_fire_time_changed
 from .conftest import (
     FakeTeslemetry,
     charge_on_solar_result,

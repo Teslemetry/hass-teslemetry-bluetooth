@@ -6,15 +6,6 @@ from typing import Any
 from unittest.mock import AsyncMock, MagicMock, PropertyMock, patch
 
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    MockModule,
-    mock_config_flow,
-    mock_integration,
-    mock_platform,
-)
-from tesla_fleet_api.const import SunRoofCommand, Trunk, WindowCommand
-from tesla_fleet_api.router import VehicleRouter
 from tesla_protocol.command.car_server_pb2 import (
     ChargeOnSolarFeature,
     GetChargeOnSolarFeatureResponse,
@@ -27,6 +18,17 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.setup import async_setup_component
+
+from .common import (
+    RELEASE_ZIP,
+    MockConfigEntry,
+    MockModule,
+    VehicleRouter,
+    const,
+    mock_config_flow,
+    mock_integration,
+    mock_platform,
+)
 
 VIN = "LRWYGCEK1PC000001"
 ADDRESS = "AA:BB:CC:DD:EE:FF"
@@ -69,14 +71,14 @@ STOP_TONNEAU = "button.test_car_stop_tonneau_bluetooth"
 
 # (entity, Bluetooth command, command kwargs) for each cover button
 COVER_BUTTONS: list[tuple[str, str, dict[str, Any]]] = [
-    (VENT_WINDOWS, "window_control", {"command": WindowCommand.VENT}),
-    (CLOSE_WINDOWS, "window_control", {"command": WindowCommand.CLOSE}),
-    (OPEN_FRUNK, "actuate_trunk", {"which_trunk": Trunk.FRONT}),
-    (TOGGLE_TRUNK, "actuate_trunk", {"which_trunk": Trunk.REAR}),
+    (VENT_WINDOWS, "window_control", {"command": const.WindowCommand.VENT}),
+    (CLOSE_WINDOWS, "window_control", {"command": const.WindowCommand.CLOSE}),
+    (OPEN_FRUNK, "actuate_trunk", {"which_trunk": const.Trunk.FRONT}),
+    (TOGGLE_TRUNK, "actuate_trunk", {"which_trunk": const.Trunk.REAR}),
     (OPEN_CHARGE_PORT, "charge_port_door_open", {}),
     (CLOSE_CHARGE_PORT, "charge_port_door_close", {}),
-    (VENT_SUNROOF, "sun_roof_control", {"state": SunRoofCommand.VENT}),
-    (CLOSE_SUNROOF, "sun_roof_control", {"state": SunRoofCommand.CLOSE}),
+    (VENT_SUNROOF, "sun_roof_control", {"state": const.SunRoofCommand.VENT}),
+    (CLOSE_SUNROOF, "sun_roof_control", {"state": const.SunRoofCommand.CLOSE}),
     (OPEN_TONNEAU, "open_tonneau", {}),
     (CLOSE_TONNEAU, "close_tonneau", {}),
     (STOP_TONNEAU, "stop_tonneau", {}),
@@ -273,8 +275,9 @@ def teslemetry(hass: HomeAssistant) -> Generator[FakeTeslemetry]:
             async_setup_entry=async_setup_entry,
             async_unload_entry=async_unload_entry,
         ),
+        built_in=not RELEASE_ZIP,
     )
-    mock_platform(hass, "teslemetry.config_flow")
+    mock_platform(hass, "teslemetry.config_flow", built_in=not RELEASE_ZIP)
     with mock_config_flow("teslemetry", ConfigFlow):
         yield fake
 
